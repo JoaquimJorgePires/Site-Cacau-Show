@@ -384,4 +384,18 @@ document.addEventListener("change", (e) => {
 });
 
 
+// Teste Banco de Dados
+async function carregarProdutos() {
+  const { data, error } = await supabase
+    .from('produtos')
+    .select('*')
 
+  if (error) {
+    console.error('Erro:', error)
+    return
+  }
+
+  console.log(data) // teste
+}
+
+carregarProdutos()
